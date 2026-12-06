@@ -1,5 +1,37 @@
 <!doctype html>
 <html lang="ps" dir="rtl">
+  <style>
+  .lang-buttons {
+    display: inline-flex;
+    gap: 6px;
+    margin-right: 12px;
+    align-items: center;
+  }
+  .lang-buttons button {
+    background-color: #f4f6f8;
+    color: #1a6d5d;
+    border: 1px solid #1a6d5d;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+  }
+  .lang-buttons button:hover {
+    background-color: #1a6d5d;
+    color: #ffffff;
+  }
+  /* د ګوګل د پورتني اضافي بار د پټولو لپاره */
+  .skiptranslate iframe {
+    display: none !important;
+  }
+  body {
+    top: 0px !important;
+  }
+</style>
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +49,33 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'ps',
+      includedLanguages: 'ps,ar,en',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+
+  function changeLang(lang) {
+    if (lang === 'ps') {
+      // اصلي پښتو ژبې ته بېرته ګرځېدل
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + window.location.hostname;
+      location.reload();
+      return;
+    }
+
+    var selectField = document.querySelector(".goog-te-combo");
+    if (selectField) {
+      selectField.value = lang;
+      selectField.dispatchEvent(new Event("change"));
+    }
+  }
+</script>
+<script type="text/javascript" src="https://google.com"></script>
+
 
   <!-- پورتنی سپین مینو -->
   <header class="navbar">
@@ -31,6 +90,15 @@
         <a href="#articles">📝 مقالې</a>
         <a href="#qa">❓ پوښتنې او ځوابونه</a>
         <a href="#about">ℹ️ زموږ په اړه</a>
+        <div class="lang-buttons">
+  <button onclick="changeLang('ps')">پښتو</button>
+  <button onclick="changeLang('ar')">العربية</button>
+  <button onclick="changeLang('en')">English</button>
+</div>
+
+<!-- دا پټ عنصر د ګوګل ژباړې د چلولو لپاره ضروري دی -->
+<div id="google_translate_element" style="display:none;"></div>
+
       </nav>
     </div>
   </header>
