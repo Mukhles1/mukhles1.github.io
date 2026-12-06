@@ -6,30 +6,66 @@
   
   <!-- SEO Meta Tags -->
   <title>Mishkat Academy | مشکات اکاډمي - اسلامي کتابتون او علمي مرکز</title>
-  <meta name="description" content="Mishkat Academy - علم د ټولو لپاره؛ ګټه د ټول امت لپاره. دلته به اسلامي کتابونه، مقالې او پوښتنې - ځوابونه په پښتو او انګلیسي ژبو ومومئ. Explore Islamic books, articles, and Q&A.">
-  <meta name="keywords" content="Mishkat Academy, مشکات اکاډمي, اسلامي کتابونه, پښتو اسلامي مقالې, Islamic books, Pashto Islamic library, Islamic Q&A, ديني پوښتنې او ځوابونه">
-  <meta name="author" content="Mishkat Academy">
-  <meta name="robots" content="index, follow">
-
-  <!-- Open Graph (د فیسبوک او واټساپ د شریکولو لپاره) -->
+  <meta name="description" content="Mishkat Academy - علم د ټولو لپاره؛ ګټه د ټول امت لپاره. دلته به اسلامي کتابونه، مقالې او پوښتنې - ځوابونه په پښتو او انګلیسي ژبو ومومئ.">
+  <meta name="keywords" content="Mishkat Academy, مشکات اکاډمي, اسلامي کتابونه, پښتو اسلامي مقالې, Islamic books, Pashto Islamic library">
   <meta property="og:title" content="Mishkat Academy | مشکات اکاډمي">
-  <meta property="og:description" content="علم د ټولو لپاره؛ ګټه د ټول امت لپاره. اسلامي کتابونه، مقالې او پوښتنې په پښتو او انګلیسي ژبو.">
-    <meta property="og:url" content="https://github.io">
+  <meta property="og:url" content="https://github.io">
   <meta property="og:type" content="website">
 
+  <!-- ښکلی پښتو فونټ (Vazirmatn) -->
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>.book-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.book-actions a{display:inline-block;padding:9px 16px;border-radius:8px;text-decoration:none;}</style>
 </head>
+<body>
 
-<header><div class="brand">مشكاة اکاډمي <span>Mishkat Academy</span></div><p>علم د ټولو لپاره؛ ګټه د ټول امت لپاره.</p><p class="en">Knowledge for Everyone; Benefit for the Entire Ummah.</p></header>
-<nav><a href="#home">کور | Home</a><a href="#books">کتابتون | Library</a><a href="#articles">مقالې | Articles</a><a href="#qa">پوښتنې او ځوابونه | Q&amp;A</a><a href="#about">زموږ په اړه | About</a></nav>
-<main id="home">
-<section class="welcome"><h1>اسلامي کتابتون ته ښه راغلاست</h1><h2>Welcome to Islamic Library</h2><p>دلته به اسلامي کتابونه، مقالې او پوښتنې ـ ځوابونه په پښتو او انګلیسي ژبو ومومئ.</p><p class="en">Explore Islamic books, articles, and questions and answers in Pashto and English.</p></section>
-<section id="books"><h2>کتابتون | Digital Library</h2><input id="search" type="search" placeholder="د کتاب یا مقالې نوم ولټوئ | Search">
-<div class="grid"><article class="card"><h3>له یاده وتلي پنځوس (۵۰) نبوي سنتونه</h3><p>پښتو کتاب | Pashto book</p><p>د نبوي سنتونو په اړه پښتو کتاب.</p><div class="book-actions"><a href="fifty-forgotten-prophetic-sunnahs.pdf" target="_blank" rel="noopener">PDF لوستل | Read PDF</a><a class="secondary" href="fifty-forgotten-prophetic-sunnahs.pdf" download>PDF ښکته کول | Download PDF</a></div></article></div></section>
-<section id="articles"><h2>مقالې | Articles</h2><p>ژر به دلته ګټورې اسلامي مقالې خپرې شي.</p></section>
-<section id="qa"><h2>پوښتنې او ځوابونه | Questions &amp; Answers</h2><p>ژر به دلته پوښتنې او مستند ځوابونه خپاره شي.</p></section>
-<section id="about"><h2>زموږ په اړه | About Us</h2><p>مشكاة اکاډمي د اسلامي علم د خپرولو یوه وړیا علمي هڅه ده.</p><p class="en">Mishkat Academy is a free educational initiative dedicated to sharing Islamic knowledge.</p></section>
-</main><footer>© Mishkat Academy | Mukhles</footer>
-<script>const search=document.getElementById('search');search.addEventListener('input',()=>{document.querySelectorAll('.card').forEach(card=>{card.style.display=card.innerText.toLowerCase().includes(search.value.toLowerCase())?'':'none';});});</script>
-</body></html>
+  <!-- پورتنی سپین مینو -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">📖</span>
+        <span class="logo-text">مشکات اکاډمي</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#" class="active">🏠 کور</a>
+        <a href="#books">📚 کتابتون</a>
+        <a href="#articles">📝 مقالې</a>
+        <a href="#qa">❓ پوښتنې او ځوابونه</a>
+        <a href="#about">ℹ️ زموږ په اړه</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- اصلي شنه برخه او د لټون بکس -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>مشکات اکاډمي | Mishkat Academy</h1>
+      <p>علم د ټولو لپاره؛ ګټه د ټول امت لپاره</p>
+      
+      <!-- د لټون بکس (Search Bar) -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="د کتاب، مقالې یا موضوع نوم ولیکئ...">
+        <button type="button" onclick="searchSite()">لټون</button>
+      </div>
+
+      <!-- لاندې ګردۍ تڼۍ -->
+      <div class="quick-tags">
+        <a href="#books">📖 نوي کتابونه</a>
+        <a href="#articles">🌟 غوره مقالې</a>
+        <a href="#qa">💬 شرعي پوښتنې</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- د کتابونو او محتوا برخه -->
+  <main class="container" id="books">
+    <h2>اسلامي کتابتون</h2>
+    <div class="book-card">
+      <h3>پنځوس هېر شوي نبوي سنتونه (Fifty Forgotten Prophetic Sunnahs)</h3>
+      <p>د نبي کریم ﷺ هغه سنتونه چې نن سبا په ټولنه کې لږ عمل پرې کېږي.</p>
+      <a href="fifty-forgotten-prophetic-sunnahs.pdf" target="_blank" class="btn-download">📥 د کتاب لوستل / ډاونلوډ</a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
