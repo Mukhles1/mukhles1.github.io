@@ -207,4 +207,17 @@
     // د ژبې بدلولو تڼیو کوډ
     function changeLang(lang) {
       if (lang === 'ps') {
-        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + window.location.hostname;
+location.reload();
+return;
+}
+var selectField = document.querySelector(".goog-te-combo");
+if (selectField && selectField.options.length > 0) {
+selectField.value = lang;
+selectField.dispatchEvent(new Event("change"));
+} else {
+document.cookie = "googtrans=/ps/" + lang + "; path=/;";
+document.cookie = "googtrans=/ps/" + lang + "; path=/; domain=" + window.location.hostname;
+location.reload();
+}
+      
