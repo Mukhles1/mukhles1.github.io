@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>د مشکات اکاډمي د مدیریت پاڼه (Admin)</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+    body { background: #f4f7f6; padding: 20px; color: #333; }
+    .box { max-width: 650px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+    h2 { color: #0e7c7b; text-align: center; margin-bottom: 20px; }
+    label { display: block; font-weight: bold; margin: 12px 0 5px; }
+    select, input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+    textarea { height: 110px; }
+    button { background: #16a085; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+    button:hover { background: #0e7c7b; }
+    .result-box { margin-top: 20px; background: #eef9f7; padding: 15px; border-radius: 8px; border: 1px dashed #16a085; display: none; }
+    pre { background: #222; color: #00ff99; padding: 12px; border-radius: 6px; overflow-x: auto; direction: ltr; text-align: left; font-family: monospace; font-size: 13px; }
+    .copy-btn { background: #2c3e50; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🛠️ د مشکات اکاډمي اسانه کوډ جوړونکی</h2>
+  
+  <label>څه شی غواړئ زیات کړئ؟</label>
+  <select id="type" onchange="toggleFileInput()">
+    <option value="qa">❓ نوی سوال او جواب (Q&A)</option>
+    <option value="article">📝 نوې مقاله (Article)</option>
+    <option value="book">📚 نوی کتاب (Book PDF)</option>
+  </select>
+
+  <label id="titleLabel">پوښتنه ولیکئ:</label>
+  <input type="text" id="title" placeholder="دلته سرلیک یا پوښتنه ولیکئ...">
+
+  <label id="descLabel">ځواب ولیکئ:</label>
+  <textarea id="desc" placeholder="دلته ځواب، د مقالې متن یا د کتاب لنډیز ولیکئ..."></textarea>
+
+  <div id="fileDiv" style="display:none;">
+    <label>د PDF فایل دقیق نوم (لکه: kitab.pdf):</label>
+    <input type="text" id="fileName" placeholder="example.pdf">
+  </div>
+
+  <button onclick="generateCode()">✨ کوډ جوړ کړه</button>
+
+  <div class="result-box" id="resultBox">
+    <p><strong>دا کوډ کاپي کړئ او په index.html کې یې پیسټ کړئ:</strong></p>
+    <pre id="codeOutput"></pre>
+    <button class="copy-btn" onclick="copyCode()">📋 کوډ کاپي کړئ (Copy)</button>
+  </div>
+</div>
+
+<script>
+  function toggleFileInput() {
+    let type = document.getElementById('type').value;
+    let fileDiv = document.getElementById('fileDiv');
+    let titleLabel = document.getElementById('titleLabel');
+    let descLabel = document.getElementById('descLabel');
+
+    if (type === 'book') {
+      fileDiv.style.display = 'block';
+      titleLabel.innerText = 'د کتاب نوم ولیکئ:';
+      descLabel.innerText = 'د کتاب په اړه لنډ وضاحت:';
+    } else if (type === 'article') {
+      fileDiv.style.display = 'none';
+      titleLabel.innerText = 'د مقالې سرلیک ولیکئ:';
+      descLabel.innerText = 'د مقالې متن ولیکئ:';
+    } else {
+      fileDiv.style.display = 'none';
+      titleLabel.innerText = 'پوښتنه ولیکئ:';
+      descLabel.innerText = 'ځواب ولیکئ:';
+    }
+  }
+
+  function generateCode() {
+    let type = document.getElementById('type').value;
+    let title = document.getElementById('title').value.trim();
+    let desc = document.getElementById('desc').value.trim();
+    let fileName = document.getElementById('fileName').value.trim();
+    let code = '';
+
+    if (!title || !desc) {
+      alert('مهرباني وکړئ دواړه خانې ډکې کړئ!');
+      return;
+    }
+
+    if (type === 'qa') {
+      code = `<div class="book-card qa-card">\n  <h3>پوښتنه: ${title}</h3>\n  <p><strong>ځواب:</strong> ${desc}</p>\n</div>`;
+    } else if (type === 'article') {
+      code = `<div class="book-card">\n  <h3>${title}</h3>\n  <p>${desc}</p>\n  <span class="tag">مقاله • اسلامي معلومات</span>\n</div>`;
+    } else if (type === 'book') {
+      code = `<div class="book-card">\n  <h3>${title}</h3>\n  <p>${desc}</p>\n  <a href="${fileName}" target="_blank" class="btn-download">📥 د کتاب لوستل / ډاونلوډ</a>\n</div>`;
+    }
+
+    document.getElementById('codeOutput').innerText = code;
+    document.getElementById('resultBox').style.display = 'block';
+  }
+
+  function copyCode() {
+    let text = document.getElementById('codeOutput').innerText;
+    navigator.clipboard.writeText(text);
+    alert('کوډ په بریالیتوب سره کاپي شو! اوس یې په index.html کې پیسټ کړئ.');
+  }
+</script>
+
+</body>
+</html>
