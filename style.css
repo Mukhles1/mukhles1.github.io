@@ -176,3 +176,34 @@ body {
   text-decoration: none;
   font-size: 14px;
 }
+
+/* د برخو ترمنځ فاصله */
+.content-section {
+  margin-bottom: 50px;
+}
+
+/* د مقالو نښه (Tag) */
+.tag {
+  display: inline-block;
+  background: #e8f6f3;
+  color: #0e7c7b;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* د پوښتنو او ځوابونو ځانګړی رنګ */
+.qa-card {
+  border-right: 4px solid #16a085;
+}
+
+/* لاندنۍ برخه (Footer) */
+.footer {
+  background: #0e7c7b;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  font-size: 14px;
+}
