@@ -48,7 +48,6 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
   <script type="text/javascript">
   function googleTranslateElementInit() {
     new google.translate.TranslateElement({
@@ -68,15 +67,21 @@
     }
 
     var selectField = document.querySelector(".goog-te-combo");
-    if (selectField) {
+    if (selectField && selectField.options.length > 0) {
       selectField.value = lang;
       selectField.dispatchEvent(new Event("change"));
+    } else {
+      // که سکریپټ لا نه وي لوډ شوی، د کوکي له لارې پاڼه ژباړي
+      document.cookie = "googtrans=/ps/" + lang + "; path=/;";
+      document.cookie = "googtrans=/ps/" + lang + "; path=/; domain=" + window.location.hostname;
+      location.reload();
     }
   }
 </script>
 <script type="text/javascript" src="https://google.com"></script>
 
-
+<body>
+  
   <!-- پورتنی سپین مینو -->
   <header class="navbar">
     <div class="nav-container">
@@ -97,7 +102,8 @@
 </div>
 
 <!-- دا پټ عنصر د ګوګل ژباړې د چلولو لپاره ضروري دی -->
-<div id="google_translate_element" style="display:none;"></div>
+<div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px;"></div>
+
 
       </nav>
     </div>
