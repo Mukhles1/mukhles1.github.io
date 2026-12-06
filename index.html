@@ -8,10 +8,8 @@
   <title>Mishkat Library | مشکاة کتابتون - اسلامي کتابتون او علمي مرکز</title>
   <meta name="description" content="Mishkat Library - علم د ټولو لپاره؛ ګټه د ټول امت لپاره. دلته به اسلامي کتابونه، مقالې او پوښتنې - ځوابونه په پښتو، عربي او انګلیسي ژبو ومومئ.">
   <meta name="keywords" content="Mishkat Library, مشکاة کتابتون, مشکات کتابتون, اسلامي کتابونه, پښتو اسلامي مقالې, Islamic books, Pashto Islamic library">
-  <meta property="og:title" content="Mishkat Library | مشکاة کتابتون">
-  <meta property="og:type" content="website">
 
-  <!-- ښکلی پښتو فونټ (Vazirmatn) -->
+  <!-- ښکلی فونټ (Vazirmatn) -->
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
@@ -34,16 +32,10 @@
       font-family: inherit;
       transition: 0.2s;
     }
-    .lang-buttons button:hover {
+    .lang-buttons button:hover,
+    .lang-buttons button.active-lang {
       background-color: #1a6d5d;
       color: #ffffff;
-    }
-    /* د ګوګل د پورتني اضافي بار د پټولو لپاره */
-    .skiptranslate iframe, .goog-te-banner-frame {
-      display: none !important;
-    }
-    body {
-      top: 0px !important;
     }
   </style>
 </head>
@@ -54,24 +46,21 @@
     <div class="nav-container">
       <div class="logo">
         <span class="logo-icon">📖</span>
-        <span class="logo-text">مشکاة کتابتون</span>
+        <span class="logo-text" data-key="logo_text">مشکاة کتابتون</span>
       </div>
       <nav class="nav-links">
-        <a href="#" class="active">🏠 کور</a>
-        <a href="#books">📚 کتابتون</a>
-        <a href="#articles">📝 مقالې</a>
-        <a href="#qa">❓ پوښتنې او ځوابونه</a>
-        <a href="#about">ℹ️ زموږ په اړه</a>
+        <a href="#" class="active" data-key="nav_home">🏠 کور</a>
+        <a href="#books" data-key="nav_books">📚 کتابتون</a>
+        <a href="#articles" data-key="nav_articles">📝 مقالې</a>
+        <a href="#qa" data-key="nav_qa">❓ پوښتنې او ځوابونه</a>
+        <a href="#about" data-key="nav_about">ℹ️ زموږ په اړه</a>
         
         <!-- د ژبو تڼۍ -->
         <div class="lang-buttons">
-          <button type="button" onclick="changeLang('ps')">پښتو</button>
-          <button type="button" onclick="changeLang('ar')">العربية</button>
-          <button type="button" onclick="changeLang('en')">English</button>
+          <button type="button" id="btn-ps" class="active-lang" onclick="setLanguage('ps')">پښتو</button>
+          <button type="button" id="btn-ar" onclick="setLanguage('ar')">العربية</button>
+          <button type="button" id="btn-en" onclick="setLanguage('en')">English</button>
         </div>
-
-        <!-- د ګوګل ژباړې پټ عنصر -->
-        <div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px;"></div>
       </nav>
     </div>
   </header>
@@ -79,145 +68,244 @@
   <!-- اصلي شنه برخه او د لټون بکس -->
   <section class="hero">
     <div class="hero-content">
-      <h1>مشکاة کتابتون | Mishkat Library</h1>
-      <p>علم د ټولو لپاره؛ ګټه د ټول امت لپاره</p>
+      <h1 data-key="hero_title">مشکاة کتابتون | Mishkat Library</h1>
+      <p data-key="hero_subtitle">علم د ټولو لپاره؛ ګټه د ټول امت لپاره</p>
       
       <!-- د لټون بکس (Search Bar) -->
       <div class="search-box">
         <input type="text" id="searchInput" onkeyup="searchSite()" placeholder="د کتاب، مقالې یا موضوع نوم ولیکئ...">
-        <button type="button" onclick="searchSite()">لټون</button>
+        <button type="button" onclick="searchSite()" data-key="search_btn">لټون</button>
       </div>
 
       <!-- لاندې ګردۍ تڼۍ -->
       <div class="quick-tags">
-        <a href="#books">📖 نوي کتابونه</a>
-        <a href="#articles">🌟 غوره مقالې</a>
-        <a href="#qa">💬 شرعي پوښتنې</a>
+        <a href="#books" data-key="tag_books">📖 نوي کتابونه</a>
+        <a href="#articles" data-key="tag_articles">🌟 غوره مقالې</a>
+        <a href="#qa" data-key="tag_qa">💬 شرعي پوښتنې</a>
       </div>
     </div>
   </section>
 
   <!-- ۱. د کتابتون برخه -->
   <section id="books" class="content-section">
-    <h2>📚 اسلامي کتابتون</h2>
+    <h2 data-key="sec_books">📚 اسلامي کتابتون</h2>
     <div class="book-card searchable-item">
-      <h3>پنځوس هېر شوي نبوي سنتونه (Fifty Forgotten Prophetic Sunnahs)</h3>
-      <p>د نبي کریم ﷺ هغه سنتونه چې نن سبا په ټولنه کې لږ عمل پرې کېږي.</p>
-      <a href="fifty-forgotten-prophetic-sunnahs.pdf" target="_blank" class="btn-download">📥 د کتاب لوستل / ډاونلوډ</a>
+      <h3 data-key="book1_title">پنځوس هېر شوي نبوي سنتونه (Fifty Forgotten Prophetic Sunnahs)</h3>
+      <p data-key="book1_desc">د نبي کریم ﷺ هغه سنتونه چې نن سبا په ټولنه کې لږ عمل پرې کېږي.</p>
+      <a href="fifty-forgotten-prophetic-sunnahs.pdf" target="_blank" class="btn-download" data-key="btn_download">📥 د کتاب لوستل / ډاونلوډ</a>
     </div>
   </section>
 
   <!-- ۲. د مقالو برخه (Articles) -->
   <section id="articles" class="content-section">
-    <h2>📝 علمي او دیني مقالې</h2>
+    <h2 data-key="sec_articles">📝 علمي او دیني مقالې</h2>
     
     <div class="book-card searchable-item">
-      <h3>د علم د طلب فضیلت او فرضیت</h3>
-      <p>په اسلام کې د علم زده کړه پر هر مسلمان نارینه او ښځینه فرض ده، ځکه د علم له لارې انسان خپل رب پېژني او د عبادت او ژوند په سمو لارو پوهېږي.<br><br>
-      <strong>۱. نبوي دلیل:</strong> حضرت انس بن مالک (رضي الله عنه) روایت کوي چې رسول الله ﷺ وفرمایل: <em>«طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ»</em> — د علم زده کړه پر هر مسلمان باندې فرض ده (سنن ابن ماجه: ۲۲۴؛ درجه: حسن/صحیح). علماوو ویلي چې دلته په «مسلم» کې نارینه او ښځینه دواړه شامل دي.<br><br>
+      <h3 data-key="art1_title">د علم د طلب فضیلت او فرضیت</h3>
+      <p data-key="art1_desc">په اسلام کې د علم زده کړه پر هر مسلمان نارینه او ښځینه فرض ده، ځکه د علم له لارې انسان خپل رب پېژني او د عبادت او ژوند په سمو لارو پوهېږي.<br><br>
+      <strong>۱. نبوي دلیل:</strong> حضرت انس بن مالک (رضي الله عنه) روایت کوي چې رسول الله ﷺ وفرمایل: <em>«طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ»</em> — د علم زده کړه پر هر مسلمان باندې فرض ده (سنن ابن ماجه: ۲۲۴؛ درجه: حسن/صحیح).<br><br>
       <strong>۲. قرآني دلیل:</strong> الله تعالی په قرآن کریم کې فرمایي: <em>﴿قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾</em> — ایا هغه کسان چې پوهېږي او هغه کسان چې نه پوهېږي، سره برابر دي؟ (سورة الزمر: ۹).<br><br>
       <strong>۳. د جنت لاره:</strong> په صحیح مسلم (۲۶۹۹) کې راغلي چې څوک د علم په لټه کې پر لاره روان شي، الله تعالی ورته جنت ته د تلو لاره اسانه کوي.</p>
-      <span class="tag">مقاله • د علم فضیلت</span>
+      <span class="tag" data-key="art1_tag">مقاله • د علم فضیلت</span>
     </div>
 
     <div class="book-card searchable-item">
-      <h3>د باران سنتونه</h3>
-      <p><strong>۱_ باران ته د بدن یوه برخه لوڅول:</strong><br>
-      له سعد بن أبي وقاص رضي الله عنه څخه روایت دی چې وايي: نبي کریم ﷺ به د خپل بدن یوه برخه لوڅوله ترڅو باران پرې ولګېږي. (صحيح مسلم)<br><br>
-
-      <strong>۲_ د باران په لیدلو دا دعا ویل:</strong><br>
-      «اللَّهُمَّ صَيِّبًا نَافِعًا» — ای الله! دا باران ګټور وګرځوه! (صحیح البخاري)<br>
-      او یا هم دغه دعا ویل: «مُطِرْنَا بِرَحْمَةِ اللَّهِ وَبِرِزْقِ اللَّهِ وَبِفَضْلِ اللَّهِ» — د الله په رحمت، د هغه په رزق او د هغه په فضل په موږ باران وشو. (رواه البخاري)<br><br>
-
-      <strong>۳_ د باران پر مهال عامه دعا کول:</strong><br>
-      د باران د اورښت وخت د دعا د قبلېدو له مهمو وختونو څخه دی. امام شافعي رحمه الله وایي: ما له ډېرو علماوو څخه دا خبره اورېدلې ده چې د باران د اورښت پر مهال دعا قبلیږي. (الام)<br><br>
-
-      <strong>۴_ د تندر او برېښنا پر وخت دعا ویل:</strong><br>
-      رسول الله ﷺ چې به کله د تندر او برېښنا غږ واورېده، نو ویل به یې: «اللَّهُمَّ لَا تَقْتُلْنَا بِغَضَبِكَ، وَلَا تُهْلِكْنَا بِعَذَابِكَ، وَعَافِنَا قَبْلَ ذَلِكَ» — ای الله! موږ په خپل قهر سره مه وژنه او په خپل عذاب مو مه هلاکوه او له دې مخکې موږ ته عافیت راکړه. (سنن الترمذي)<br><br>
-
-      <strong>۵_ د تندر پر مهال ذکر کول او خبرې نه کول:</strong><br>
-      د عبدالله بن الزبیر رضي الله عنه طریقه دا وه چې کله به یې د تندر غږ واورېده، خبرې به یې پرېښودې او ویل به یې: «سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ» (رواه البخاري في الأدب المفرد)<br><br>
-
-      باران یو ستر نعمت دی؛ نو د پورته سنتونو په عملي کولو سره یې شکر ادا کړئ!</p>
-      <span class="tag">مقاله • اسلامي معلومات</span>
+      <h3 data-key="art2_title">د باران سنتونه</h3>
+      <p data-key="art2_desc"><strong>۱_ باران ته د بدن یوه برخه لوڅول:</strong> له سعد بن أبي وقاص رضي الله عنه څخه روایت دی چې نبي کریم ﷺ به د خپل بدن یوه برخه لوڅوله ترڅو باران پرې ولګېږي. (صحيح مسلم)<br><br>
+      <strong>۲_ د باران په لیدلو دا دعا ویل:</strong> «اللَّهُمَّ صَيِّبًا نَافِعًا» — ای الله! دا باران ګټور وګرځوه! (صحیح البخاري)<br><br>
+      <strong>۳_ د باران پر مهال دعا کول:</strong> د باران د اورښت وخت د دعا د قبلېدو له مهمو وختونو څخه دی. (الام)<br><br>
+      <strong>۴_ د تندر پر وخت دعا ویل:</strong> «اللَّهُمَّ لَا تَقْتُلْنَا بِغَضَبِكَ، وَلَا تُهْلِكْنَا بِعَذَابِكَ، وَعَافِنَا قَبْلَ ذَلِكَ» (سنن الترمذي)</p>
+      <span class="tag" data-key="art2_tag">مقاله • اسلامي معلومات</span>
     </div>
 
     <div class="book-card searchable-item">
-      <h3>په اسلام کې د وخت ارزښت</h3>
-      <p><strong>۱. قرآني دلیل (په زمانه باندې د الله تعالی قسم):</strong><br>
-      الله تعالی په سورة العصر کې د وخت (زمانې) پر ارزښت قسم یاد کړی او د انسان د ګټې او تاوان معیار یې وخت ښودلی دی:<br>
-      <em>﴿وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ﴾</em> (سورة العصر: ۱–۳)<br>
-      <strong>ژباړه:</strong> قسم دی په زمانې (وخت)! بېشکه هر انسان په لوی تاوان کې دی، مګر هغه کسان چې ایمان یې راوړی، نیک عملونه کوي، یو بل ته د حق وصیت کوي او یو بل ته د صبر سپارښتنه کوي.<br>
-      (امام شافعي رحمه الله د دې سورت په اړه فرمایي: که خلکو یوازې په همدې سورت کې غور او فکر کړی وای، نو د دوی د هدایت لپاره به کافي و).<br><br>
-
-      <strong>۲. نبوي دلیل (د وخت په اړه د خلکو غفلت):</strong><br>
-      حضرت عبدالله بن عباس رضي الله عنهما روایت کوي چې رسول الله ﷺ وفرمایل: <em>«نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ»</em> — دوه نعمتونه دي چې ډېری خلک پکې دوکه شوي (غافل) دي: روغتیا او وزګارتیا (وخت). (صحیح البخاري: ۶۴۱۲)</p>
-      <span class="tag">مقاله • د وخت ارزښت</span>
+      <h3 data-key="art3_title">په اسلام کې د وخت ارزښت</h3>
+      <p data-key="art3_desc"><strong>۱. قرآني دلیل:</strong> الله تعالی په سورة العصر کې فرمایي: <em>﴿وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ﴾</em> (سورة العصر: ۱–۳)<br><br>
+      <strong>۲. نبوي دلیل:</strong> رسول الله ﷺ وفرمایل: <em>«نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ»</em> — دوه نعمتونه دي چې ډېری خلک پکې دوکه شوي دي: روغتیا او وزګارتیا. (صحیح البخاري: ۶۴۱۲)</p>
+      <span class="tag" data-key="art3_tag">مقاله • د وخت ارزښت</span>
     </div>
   </section>
 
   <!-- ۳. د پوښتنو او ځوابونو برخه -->
   <section id="qa" class="content-section">
-    <h2>❓ شرعي پوښتنې او ځوابونه</h2>
+    <h2 data-key="sec_qa">❓ شرعي پوښتنې او ځوابونه</h2>
     <div class="book-card searchable-item">
-      <h3>پوښتنه: ایا د علم زده کړه د دنیاوي علومو لپاره هم فضیلت لري؟</h3>
-      <p><strong>ځواب:</strong> هو، هر هغه ګټور علم چې انسان ته خیر رسوي، د اسلامي امت ستونزې حل کوي او نیت پکې د الله رضا او د مخلوق خدمت وي، د ثواب او اجر وړ دی.</p>
-      <span class="tag">پوښتنه او ځواب</span>
+      <h3 data-key="qa1_title">پوښتنه: ایا د علم زده کړه د دنیاوي علومو لپاره هم فضیلت لري؟</h3>
+      <p data-key="qa1_desc"><strong>ځواب:</strong> هو، هر هغه ګټور علم چې انسان ته خیر رسوي، د اسلامي امت ستونزې حل کوي او نیت پکې د الله رضا او د مخلوق خدمت وي، د ثواب او اجر وړ دی.</p>
+      <span class="tag" data-key="qa1_tag">پوښتنه او ځواب</span>
     </div>
   </section>
 
   <!-- ۴. زموږ په اړه -->
   <section id="about" class="content-section">
-    <h2>ℹ️ زموږ په اړه</h2>
+    <h2 data-key="sec_about">ℹ️ زموږ په اړه</h2>
     <div class="book-card">
-      <p><strong>مشکاة کتابتون (Mishkat Library)</strong> یو خپلواک علمي او دیني مرکز دی چې موخه یې په پښتو، عربي او انګلیسي ژبو د کره اسلامي کتابونو، مقالو او شرعي لارښوونو خپرول دي ترڅو هر مسلمان په اسانۍ سره سم علم ته لاسرسی ولري.</p>
+      <p data-key="about_desc"><strong>مشکاة کتابتون (Mishkat Library)</strong> یو خپلواک علمي او دیني مرکز دی چې موخه یې په پښتو، عربي او انګلیسي ژبو د کره اسلامي کتابونو، مقالو او شرعي لارښوونو خپرول دي ترڅو هر مسلمان په اسانۍ سره سم علم ته لاسرسی ولري.</p>
     </div>
   </section>
 
   <!-- د پاڼې لاندنۍ برخه (Footer) -->
   <footer style="text-align: center; padding: 20px; background-color: #1a6d5d; color: white; margin-top: 40px;">
-    <p>© 2026 مشکاة کتابتون | Mishkat Library - ټول حقوق خوندي دي.</p>
+    <p data-key="footer_text">© 2026 مشکاة کتابتون | Mishkat Library - ټول حقوق خوندي دي.</p>
   </footer>
 
-  <!-- د لټون او ژبې بدلولو سکریپټونه -->
+  <!-- د لټون او ژبې بدلولو بشپړ خپلواک سکریپټ -->
   <script type="text/javascript">
-    // د لټون (Search) فعالیت
-    function searchSite() {
-      var input = document.getElementById("searchInput").value.toLowerCase();
-      var items = document.getElementsByClassName("searchable-item");
-      for (var i = 0; i < items.length; i++) {
-        var text = items[i].innerText.toLowerCase();
-        if (text.includes(input)) {
-          items[i].style.display = "";
-        } else {
-          items[i].style.display = "none";
-        }
-      }
-    }
+    const translations = {
+      ps: {
+        dir: "rtl",
+        logo_text: "مشکاة کتابتون",
+        nav_home: "🏠 کور",
+        nav_books: "📚 کتابتون",
+        nav_articles: "📝 مقالې",
+        nav_qa: "❓ پوښتنې او ځوابونه",
+        nav_about: "ℹ️ زموږ په اړه",
+        hero_title: "مشکاة کتابتون | Mishkat Library",
+        hero_subtitle: "علم د ټولو لپاره؛ ګټه د ټول امت لپاره",
+        search_placeholder: "د کتاب، مقالې یا موضوع نوم ولیکئ...",
+        search_btn: "لټون",
+        tag_books: "📖 نوي کتابونه",
+        tag_articles: "🌟 غوره مقالې",
+        tag_qa: "💬 شرعي پوښتنې",
+        sec_books: "📚 اسلامي کتابتون",
+        book1_title: "پنځوس هېر شوي نبوي سنتونه (Fifty Forgotten Prophetic Sunnahs)",
+        book1_desc: "د نبي کریم ﷺ هغه سنتونه چې نن سبا په ټولنه کې لږ عمل پرې کېږي.",
+        btn_download: "📥 د کتاب لوستل / ډاونلوډ",
+        sec_articles: "📝 علمي او دیني مقالې",
+        art1_title: "د علم د طلب فضیلت او فرضیت",
+        art1_desc: "په اسلام کې د علم زده کړه پر هر مسلمان نارینه او ښځینه فرض ده، ځکه د علم له لارې انسان خپل رب پېژني.<br><br><strong>۱. نبوي دلیل:</strong> «طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ» — د علم زده کړه پر هر مسلمان باندې فرض ده (سنن ابن ماجه: ۲۲۴).<br><br><strong>۲. قرآني دلیل:</strong> ﴿قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾ (سورة الزمر: ۹).",
+        art1_tag: "مقاله • د علم فضیلت",
+        art2_title: "د باران سنتونه",
+        art2_desc: "<strong>۱_ باران ته د بدن یوه برخه لوڅول:</strong> نبي کریم ﷺ به د خپل بدن یوه برخه لوڅوله ترڅو باران پرې ولګېږي. (صحيح مسلم)<br><br><strong>۲_ د باران پر مهال دعا:</strong> «اللَّهُمَّ صَيِّبًا نَافِعًا» — ای الله! دا باران ګټور وګرځوه! (صحیح البخاري)",
+        art2_tag: "مقاله • اسلامي معلومات",
+        art3_title: "په اسلام کې د وخت ارزښت",
+        art3_desc: "<strong>۱. قرآني دلیل:</strong> ﴿وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ﴾ (سورة العصر)<br><br><strong>۲. نبوي دلیل:</strong> «نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ» (صحیح البخاري: ۶۴۱۲)",
+        art3_tag: "مقاله • د وخت ارزښت",
+        sec_qa: "❓ شرعي پوښتنې او ځوابونه",qa1_title: "پوښتنه: ایا د علم زده کړه د دنیاوي علومو لپاره هم فضیلت لري؟",
+qa1_desc: "ځواب: هو، هر هغه ګټور علم چې انسان ته خیر رسوي او نیت پکې د الله رضا او د مخلوق خدمت وي، د ثواب او اجر وړ دی.",
+qa1_tag: "پوښتنه او ځواب",
+sec_about: "ℹ️ زموږ په اړه",
+about_desc: "مشکاة کتابتون (Mishkat Library) یو خپلواک علمي او دیني مرکز دی چې موخه یې په پښتو، عربي او انګلیسي ژبو د کره اسلامي کتابونو او مقالو خپرول دي.",
+footer_text: "© 2026 مشکاة کتابتون | Mishkat Library - ټول حقوق خوندي دي."
+},
+ar: {
+dir: "rtl",
+logo_text: "مكتبة مشكاة",
+nav_home: "🏠 الرئيسية",
+nav_books: "📚 المكتبة",
+nav_articles: "📝 المقالات",
+nav_qa: "❓ أسئلة وأجوبة",
+nav_about: "ℹ️ من نحن",
+hero_title: "مكتبة مشكاة | Mishkat Library",
+hero_subtitle: "العلم للجميع؛ والنفع للأمة جمعاء",
+search_placeholder: "اكتب اسم الكتاب أو المقال أو الموضوع...",
+search_btn: "بحث",
+tag_books: "📖 كتب جديدة",
+tag_articles: "🌟 مقالات مختارة",
+tag_qa: "💬 فتاوى وأسئلة",
+sec_books: "📚 المكتبة الإسلامية",
+book1_title: "خمسون سنة نبوية مهجورة (Fifty Forgotten Prophetic Sunnahs)",
+book1_desc: "سنن النبي ﷺ التي قلّ العمل بها في مجتمعاتنا اليوم.",
+btn_download: "📥 قراءة / تحميل الكتاب",
+sec_articles: "📝 المقالات العلمية والدينية",
+art1_title: "فضل طلب العلم وفرضيته",
+art1_desc: "طلب العلم فريضة على كل مسلم ومسلمة في الإسلام، فبالعلم يعرف الإنسان ربه.
 
-    // د ګوګل ژباړې تنظیمات
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'ps',
-        includedLanguages: 'ps,ar,en',
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
+١. الدليل النبوي: قال رسول الله ﷺ: «طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ» (سنن ابن ماجه: ٢٢٤).
 
-    // د ژبې بدلولو تڼیو کوډ
-    function changeLang(lang) {
-      if (lang === 'ps') {
-        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + window.location.hostname;
-location.reload();
-return;
+٢. الدليل القرآني: قال تعالى: ﴿قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾ (سورة الزمر: ٩).",
+art1_tag: "مقال • فضل العلم",
+art2_title: "سنن المطر",
+art2_desc: "١- كشف جزء من البدن ليصيبه المطر: كان النبي ﷺ يحسر ثوبه حتى يصيبه من المطر. (صحيح مسلم)
+
+٢- الدعاء عند نزول المطر: «اللَّهُمَّ صَيِّبًا نَافِعًا» (صحيح البخاري)",
+art2_tag: "مقال • معلومات إسلامية",
+art3_title: "قيمة الوقت في الإسلام",
+art3_desc: "١. الدليل القرآني: قال تعالى: ﴿وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ﴾ (سورة العصر)
+
+٢. الدليل النبوي: قال ﷺ: «نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ» (صحيح البخاري: ٦٤١٢)",
+art3_tag: "مقال • قيمة الوقت",
+sec_qa: "❓ أسئلة وأجوبة شرعية",
+qa1_title: "سؤال: هل لطلب العلوم الدنيوية النافعة أجر وثواب أيضاً؟",
+qa1_desc: "الجواب: نعم، كل علم نافع يفيد الناس ويحل مشاكل الأمة بنية صالحة وابتغاء مرضاة الله فهو مأجور عليه بإذن الله.",
+qa1_tag: "سؤال وجواب",
+sec_about: "ℹ️ من نحن",
+about_desc: "مكتبة مشكاة (Mishkat Library) مركز علمي وديني مستقل يهدف إلى نشر الكتب والمقالات الإسلامية الموثوقة باللغات البشتوية والعربية والإنجليزية.",
+footer_text: "© 2026 مكتبة مشكاة | Mishkat Library - جميع الحقوق محفوظة."
+},
+en: {
+dir: "ltr",
+logo_text: "Mishkat Library",
+nav_home: "🏠 Home",
+nav_books: "📚 Library",
+nav_articles: "📝 Articles",
+nav_qa: "❓ Q & A",
+nav_about: "ℹ️ About Us",
+hero_title: "Mishkat Library | مشکاة کتابتون",
+hero_subtitle: "Knowledge for all; Benefit for the entire Ummah",
+search_placeholder: "Search for a book, article, or topic...",
+search_btn: "Search",
+tag_books: "📖 New Books",
+tag_articles: "🌟 Featured Articles",
+tag_qa: "💬 Islamic Q&A",
+sec_books: "📚 Islamic Library",
+book1_title: "Fifty Forgotten Prophetic Sunnahs",
+book1_desc: "Sunnahs of the Prophet ﷺ that are rarely practiced in society today.",
+btn_download: "📥 Read / Download Book",
+sec_articles: "📝 Scientific & Islamic Articles",
+art1_title: "The Virtue and Obligation of Seeking Knowledge",
+art1_desc: "Seeking knowledge is obligatory upon every Muslim man and woman in Islam, as through knowledge one recognizes their Lord.
+
+1. Prophetic Evidence: The Messenger of Allah ﷺ said: 'Seeking knowledge is an obligation upon every Muslim.' (Sunan Ibn Majah: 224).
+
+2. Quranic Evidence: Allah says: 'Are those who know equal to those who do not know?' (Surah Az-Zumar: 9).",
+art1_tag: "Article • Virtue of Knowledge",
+art2_title: "Sunnahs of Rain",
+art2_desc: "1. Exposing part of the body to rain: The Prophet ﷺ would uncover part of his garment so the rain would touch him. (Sahih Muslim)
+
+2. Supplication when it rains: 'Allahumma sayyiban nafi'an' — O Allah, make it a beneficial rain! (Sahih Al-Bukhari)",
+art2_tag: "Article • Islamic Info",
+art3_title: "The Value of Time in Islam",
+art3_desc: "1. Quranic Evidence: 'By time, indeed, mankind is in loss...' (Surah Al-Asr)
+
+2. Prophetic Evidence: 'There are two blessings which many people lose: health and free time.' (Sahih Al-Bukhari: 6412)",
+art3_tag: "Article • Value of Time",
+sec_qa: "❓ Islamic Questions & Answers",
+qa1_title: "Question: Is there a reward for studying beneficial worldly sciences as well?",
+qa1_desc: "Answer: Yes, any beneficial knowledge that helps humanity and solves the problems of the Ummah with a sincere intention for Allah is rewarded.",
+qa1_tag: "Q & A",
+sec_about: "ℹ️ About Us",
+about_desc: "Mishkat Library is an independent educational and Islamic center dedicated to publishing authentic Islamic books and articles in Pashto, Arabic, and English.",
+footer_text: "© 2026 Mishkat Library - All Rights Reserved."
 }
-var selectField = document.querySelector(".goog-te-combo");
-if (selectField && selectField.options.length > 0) {
-selectField.value = lang;
-selectField.dispatchEvent(new Event("change"));
-} else {
-document.cookie = "googtrans=/ps/" + lang + "; path=/;";
-document.cookie = "googtrans=/ps/" + lang + "; path=/; domain=" + window.location.hostname;
-location.reload();
+};
+function setLanguage(lang) {
+const data = translations[lang];
+if (!data) return;
+// د پاڼې لوری (RTL یا LTR) بدلول
+document.documentElement.lang = lang;
+document.documentElement.dir = data.dir;
+// د ټولو متنونو ژباړل
+document.querySelectorAll("[data-key]").forEach(el => {
+const key = el.getAttribute("data-key");
+if (data[key]) {
+el.innerHTML = data[key];
 }
-      
+});
+// د لټون بکس متن بدلول
+document.getElementById("searchInput").placeholder = data.search_placeholder;
+// د فعالې تڼۍ رنګ بدلول
+document.querySelectorAll(".lang-buttons button").forEach(btn => btn.classList.remove("active-lang"));
+document.getElementById("btn-" + lang).classList.add("active-lang");
+}
+// د لټون (Search) فعالیت
+function searchSite() {
+var input = document.getElementById("searchInput").value.toLowerCase();
+var items = document.getElementsByClassName("searchable-item");
+for (var i = 0; i < items.length; i++) {
+var text = items[i].innerText.toLowerCase();
+items[i].style.display = text.includes(input) ? "" : "none";
+}
+}
+
+### 
