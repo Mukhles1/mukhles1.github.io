@@ -94,13 +94,43 @@
       <p data-key="book1_desc">د نبي کریم ﷺ هغه سنتونه چې نن سبا په ټولنه کې لږ عمل پرې کېږي.</p>
       <a href="fifty-forgotten-prophetic-sunnahs.pdf" target="_blank" class="btn-download" data-key="btn_download">📥 د کتاب لوستل / ډاونلوډ</a>
     </div>
-    <div class="book-card searchable-item">
-  <h3>الجهاد</h3>
-  <p>کتاب الجهاد د امام عبد الله ابن مبارک رحمه الله د جهاد په باره کی تر ټولو اولنی او معتبر کتاب.</p>
- <a href="kitab-al-jihad.pdf.pdf" target="_blank" class="btn-download">📥 د کتاب لوستل / ډاونلوډ</a>
+   <style>
+  .book-card-with-img {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    direction: rtl;
+    text-align: right;
+  }
+  .book-card-with-img img.book-cover {
+    width: 90px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    flex-shrink: 0;
+  }
+  .book-card-with-img .book-details {
+    flex: 1;
+  }
+  @media (max-width: 500px) {
+    .book-card-with-img {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
 
+<div class="book-card searchable-item book-card-with-img">
+  <img src="jihad.jpg.png" alt="الجهاد" class="book-cover">
+  <div class="book-details">
+    <h3>الجهاد</h3>
+    <p>کتاب الجهاد د امام عبد الله ابن مبارک رحمه الله د جهاد په باره کی تر ټولو اولنی او معتبر کتاب.</p>
+    <a href="kitab-al-jihad.pdf.pdf" target="_blank" class="btn-download">📥 د کتاب لوستل / ډاونلوډ</a>
+  </div>
 </div>
   </section>
+
 
   <!-- ۲. د مقالو برخه (Articles) -->
   <section id="articles" class="content-section">
